@@ -146,16 +146,6 @@ export const DataTable =({
                   onContextMenu={(e) => handleContextMenu(e, row)} 
                   sx={{
                     cursor: onRowClick ? "pointer" : "default",
-                    "&:hover": {
-                      backgroundColor: "secondary.main",
-                      transition: "0.3s ease",
-                    },
-                    "&.Mui-selected": {
-                      backgroundColor: "secondary.main", // ← тот же цвет что и hover
-                    },
-                    "&.Mui-selected:hover": {
-                      backgroundColor: "secondary.main", // ← чтобы не сбрасывался при наведении на выделенную
-                    },
                   }}
                 >
                   {multiSelectMode && (

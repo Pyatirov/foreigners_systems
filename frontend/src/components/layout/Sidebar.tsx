@@ -41,11 +41,11 @@ const COLLAPSED_WIDTH = 76;
 const NAV_ITEM_HEIGHT = 44;
 const DOCUMENT_ITEM_HEIGHT = 40;
 
-const BORDER_COLOR = "#DFBFBC";
-const TEXT_COLOR = "#393433";
-const MUTED_COLOR = "#77706E";
-const HOVER_COLOR = "#F8F3F2";
-const ACTIVE_COLOR = "#F3E8E6";
+// const BORDER_COLOR = "#DFBFBC";
+// const TEXT_COLOR = "#393433";
+// const MUTED_COLOR = "#77706E";
+// const HOVER_COLOR = "#F8F3F2";
+// const ACTIVE_COLOR = "#F3E8E6";
 
 interface SidebarProps {
   collapsed: boolean;
@@ -118,48 +118,66 @@ const itemSx = {
   py: 0,
   mb: 0.5,
   borderRadius: "10px",
-  color: TEXT_COLOR,
   transition: "background-color 0.18s ease",
+  color: "text.primary",
 
   "& .MuiListItemIcon-root": {
     minWidth: 38,
-    color: MUTED_COLOR,
+    color: "text.secondary",
     flexShrink: 0,
   },
 
-  "& .MuiListItemText-root": {
-    minWidth: 0,
-    overflow: "hidden",
-    my: 0,
-  },
-
-  "& .MuiListItemText-primary": {
-    fontSize: "0.875rem",
-    lineHeight: 1.4,
-    whiteSpace: "nowrap",
-    overflow: "hidden",
-    textOverflow: "ellipsis",
-  },
-
-  "&:hover": {
-    bgcolor: HOVER_COLOR,
-  },
-
   "&.Mui-selected": {
-    bgcolor: ACTIVE_COLOR,
-
     "& .MuiListItemIcon-root": {
-      color: TEXT_COLOR,
+      color: "text.primary",
     },
 
     "& .MuiListItemText-primary": {
       fontWeight: 600,
     },
-
-    "&:hover": {
-      bgcolor: ACTIVE_COLOR,
-    },
   },
+
+  // "& .MuiListItemIcon-root": {
+  //   minWidth: 38,
+  //   color: MUTED_COLOR,
+  //   flexShrink: 0,
+  // },
+
+  // "& .MuiListItemText-root": {
+  //   minWidth: 0,
+  //   overflow: "hidden",
+  //   my: 0,
+  // },
+
+  // "& .MuiListItemText-primary": {
+  //   fontSize: "0.875rem",
+  //   lineHeight: 1.4,
+  //   whiteSpace: "nowrap",
+  //   overflow: "hidden",
+  //   textOverflow: "ellipsis",
+  // },
+
+  // "&:hover": {
+  //   bgcolor: HOVER_COLOR,
+  //   borderColor: "transparent",
+  // },
+
+  // "&.Mui-selected": {
+  //   bgcolor: ACTIVE_COLOR,
+
+  //   "& .MuiListItemIcon-root": {
+  //     color: TEXT_COLOR,
+  //   },
+
+  //   "& .MuiListItemText-primary": {
+  //     fontWeight: 600,
+  //   },
+
+  //   "&:hover": {
+  //     bgcolor: ACTIVE_COLOR,
+  //   },
+  // },
+
 };
 
 export const Sidebar = ({ collapsed, onToggle }: SidebarProps) => {
@@ -244,7 +262,7 @@ export const Sidebar = ({ collapsed, onToggle }: SidebarProps) => {
         display: "flex",
         flexDirection: "column",
         bgcolor: "#FFFFFF",
-        borderRight: `1px solid ${BORDER_COLOR}`,
+        borderRight: `1px solid ${"divider"}`,
         boxSizing: "border-box",
         overflowX: "hidden",
         zIndex: 1100,
@@ -261,6 +279,14 @@ export const Sidebar = ({ collapsed, onToggle }: SidebarProps) => {
           px: collapsed ? 1 : 1.5,
           pt: 2,
           pb: 1,
+
+          // Скрываем полосу прокрутки, сохраняя прокрутку
+          scrollbarWidth: "none", // Firefox
+          msOverflowStyle: "none", // Старые версии Edge
+
+          "&::-webkit-scrollbar": {
+            display: "none", // Chrome, Safari, новые версии Edge
+          },
         }}
       >
         {/* Место под заголовок сохраняется и в свернутом состоянии */}
@@ -275,7 +301,7 @@ export const Sidebar = ({ collapsed, onToggle }: SidebarProps) => {
             boxSizing: "border-box",
             px: 1.5,
             mb: 1.5,
-            color: MUTED_COLOR,
+            color: "text.secondary",
             fontSize: "0.68rem",
             fontWeight: 600,
             letterSpacing: "0.09em",
@@ -336,11 +362,11 @@ export const Sidebar = ({ collapsed, onToggle }: SidebarProps) => {
 
                   {documentsOpen ? (
                     <ExpandLessIcon
-                      sx={{ fontSize: 20, color: MUTED_COLOR }}
+                      sx={{ fontSize: 20, color: "text.secondary" }}
                     />
                   ) : (
                     <ExpandMoreIcon
-                      sx={{ fontSize: 20, color: MUTED_COLOR }}
+                      sx={{ fontSize: 20, color: "text.secondary" }}
                     />
                   )}
                 </>
@@ -352,7 +378,7 @@ export const Sidebar = ({ collapsed, onToggle }: SidebarProps) => {
             <List
               disablePadding
               sx={{
-                pl: collapsed ? 0 : 2,
+                pl: 2,
               }}
             >
               {documentItems.map((item) => {
@@ -384,7 +410,7 @@ export const Sidebar = ({ collapsed, onToggle }: SidebarProps) => {
                         "& .MuiListItemIcon-root": {
                           minWidth: collapsed ? "0 !important" : 34,
                           justifyContent: "center",
-                          color: MUTED_COLOR,
+                          color: "text.secondary",
                           flexShrink: 0,
                         },
 
@@ -421,7 +447,7 @@ export const Sidebar = ({ collapsed, onToggle }: SidebarProps) => {
           <Divider
             sx={{
               my: 1.5,
-              borderColor: BORDER_COLOR,
+              borderColor: "divider",
             }}
           />
 
@@ -461,7 +487,7 @@ export const Sidebar = ({ collapsed, onToggle }: SidebarProps) => {
         <Divider
           sx={{
             mb: 1,
-            borderColor: BORDER_COLOR,
+            borderColor: "divider",
           }}
         />
 
